@@ -29,7 +29,7 @@ function AddAssignment({ tasks, onAdd, onDelete, onComplete }) {
         ...Array.from({ length: daysInMonth }, (_, i) => i + 1)
     ];
 
-    // Convert a date into YYYY-MM-DD format
+    
     function formatDate(day) {
         const formattedMonth = String(month + 1).padStart(2, '0');
         const formattedDay = String(day).padStart(2, '0');
@@ -37,19 +37,19 @@ function AddAssignment({ tasks, onAdd, onDelete, onComplete }) {
         return `${year}-${formattedMonth}-${formattedDay}`;
     }
 
-    // Go to previous month
+   
     function previousMonth() {
         setCurrentDate(new Date(year, month - 1, 1));
         setSelectedDate('');
     }
 
-    // Go to next month
+    
     function nextMonth() {
         setCurrentDate(new Date(year, month + 1, 1));
         setSelectedDate('');
     }
 
-    // Add a new assignment
+   
     function handleAddAssignment(e) {
         e.preventDefault();
 
@@ -58,7 +58,7 @@ function AddAssignment({ tasks, onAdd, onDelete, onComplete }) {
             return;
         }
 
-        // Tasks without deadlines are automatically High Priority
+        
         let taskPriority = priority;
 
         if (date === '') {
@@ -72,7 +72,7 @@ function AddAssignment({ tasks, onAdd, onDelete, onComplete }) {
             priority: taskPriority
         });
 
-        // Clear the form
+       
         setTitle('');
         setDescription('');
         setDate('');
@@ -80,22 +80,21 @@ function AddAssignment({ tasks, onAdd, onDelete, onComplete }) {
         setShowForm(false);
     }
 
-    // Get tasks for a specific date
+   
     function getTasksForDate(selectedDay) {
         const taskDate = formatDate(selectedDay);
 
         return tasks.filter(task => task.date === taskDate);
     }
 
-    // Get tasks without deadlines
+
     const noDeadlineTasks = tasks.filter(task => !task.date);
 
-    // Get tasks for the selected date
+   
     const selectedTasks = tasks.filter(
         task => task.date === selectedDate
     );
 
-    // get current date
     const today = new Date();
 
     const todayDate =
